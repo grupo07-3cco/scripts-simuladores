@@ -46,8 +46,8 @@ client.username_pw_set("sensor_ap017", "urubu100")
 
 
 try:
-    # client.connect(BROKER, PORT, keepalive=60)
-    # client.loop_start()
+    client.connect(BROKER, PORT, keepalive=60)
+    client.loop_start()
 
     nivel_atual = random.choice(NIVEIS_ANOMALOS if random.random() < 0.05 else NIVEIS_NORMAIS)
     leituras_restantes = random.randint(DURACAO_MIN, DURACAO_MAX)
@@ -64,8 +64,8 @@ try:
             "unidade": UNIDADE,
             "timestamp": int(time.time())
         }
-        # result = client.publish(TOPIC, json.dumps(payload), qos=QOS)
-        # result.wait_for_publish()
+        result = client.publish(TOPIC, json.dumps(payload), qos=QOS)
+        result.wait_for_publish()
         print(f"Publicado: {payload}")
 
         leituras_restantes -= 1
